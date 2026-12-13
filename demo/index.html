@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>登录实验</title>
+<h1>登录实验</h1>
+<form id="loginForm" novalidate>
+  <p><label>用户名 <input id="username"></label></p>
+  <p><label>密码 <input id="password" type="password"></label></p>
+  <button id="login" type="submit">登录</button>
+</form>
+<p id="result" hidden role="status"></p>
+<script>
+const form = document.getElementById('loginForm');
+const result = document.getElementById('result');
+const button = document.getElementById('login');
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const u = document.getElementById('username').value.trim();
+  const p = document.getElementById('password').value;
+  result.hidden = true;
+  button.disabled = true;
+  setTimeout(() => {
+    result.textContent = !u || !p ? '用户名和密码不能为空'
+      : u === 'student' && p === '123456' ? '登录成功'
+      : '用户名或密码错误';
+    result.hidden = false;
+    button.disabled = false;
+  }, 350);
+});
+</script>
+</html>

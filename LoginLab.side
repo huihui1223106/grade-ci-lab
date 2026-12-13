@@ -1,0 +1,299 @@
+{
+  "id": "47189aa8-7656-4949-8ff0-e71a30de032f",
+  "version": "2.0",
+  "name": "LoginLab",
+  "url": "http://127.0.0.1:8000",
+  "tests": [
+    {
+      "id": "e7043f11-9fcf-4c50-bcf4-5f9712310828",
+      "name": "TC01",
+      "commands": [
+        {
+          "id": "e6fbae4b-ee14-4f5a-91fc-44dce0c19889",
+          "comment": "",
+          "command": "open",
+          "target": "http://127.0.0.1:8001",
+          "targets": [],
+          "value": "",
+          "isBreakpoint": true
+        },
+        {
+          "id": "383465cb-a5e3-40bb-947b-cf7c48cc657b",
+          "comment": "",
+          "command": "store",
+          "target": "student",
+          "targets": [],
+          "value": "user"
+        },
+        {
+          "id": "d31a082c-bac5-4b8a-bfa0-643b69b27bde",
+          "comment": "",
+          "command": "store",
+          "target": "123456",
+          "targets": [],
+          "value": "pwd"
+        },
+        {
+          "id": "390828f9-9813-4d03-a01d-f32b371f4021",
+          "comment": "",
+          "command": "type",
+          "target": "id=username",
+          "targets": [],
+          "value": "${user}"
+        },
+        {
+          "id": "0fac7565-4d86-4443-b966-ef40f76477d0",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "${pwd}"
+        },
+        {
+          "id": "d0ab9725-623a-415e-9508-6a39d2a1bae1",
+          "comment": "",
+          "command": "click",
+          "target": "id=login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cc9f08db-0817-4ff0-86c9-fcdd30270706",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=result",
+          "targets": [],
+          "value": "5000"
+        },
+        {
+          "id": "8bfc62fe-f7d0-4405-9efc-ca175e4f74d6",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=result",
+          "targets": [],
+          "value": "登录成功"
+        }
+      ]
+    },
+    {
+      "id": "a923bf29-04d2-4f99-8774-28cf67102fac",
+      "name": "TC02",
+      "commands": [
+        {
+          "id": "e7b03b65-2da3-466a-be89-b453b258d43f",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8dad52b4-484d-4f8b-9e1c-40d1df624e47",
+          "comment": "",
+          "command": "type",
+          "target": "id=username",
+          "targets": [],
+          "value": "student"
+        },
+        {
+          "id": "777216dd-4705-46b4-aff3-5ff81e64f7fe",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "wrong"
+        },
+        {
+          "id": "1bc855f6-7a88-4dc9-94ad-ce8e260014d3",
+          "comment": "",
+          "command": "click",
+          "target": "id=login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cdc8c201-395d-41a8-8eea-4f5be3c1a19e",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=result",
+          "targets": [],
+          "value": "5000"
+        },
+        {
+          "id": "5fe065f7-38c4-4206-a222-ccf3dc0a40db",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=result",
+          "targets": [],
+          "value": "用户名或密码错误"
+        }
+      ]
+    },
+    {
+      "id": "07a43f4a-ddea-42ea-921d-4287bd36fe3c",
+      "name": "TC03",
+      "commands": [
+        {
+          "id": "254609aa-8adb-48cf-9c99-8fc374cdea4d",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b5e59e20-280d-46d9-89f8-0dafbb8149ae",
+          "comment": "",
+          "command": "type",
+          "target": "id=username",
+          "targets": [],
+          "value": "guest"
+        },
+        {
+          "id": "1a9eecac-a8fb-4db0-9a28-292006bd0153",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "123456"
+        },
+        {
+          "id": "43984822-b371-4c77-af4a-9b86550124d1",
+          "comment": "",
+          "command": "click",
+          "target": "id=login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "38f6cdd9-98b9-46b9-b784-0de3349cf358",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=result",
+          "targets": [],
+          "value": "5000"
+        },
+        {
+          "id": "fdc2ec99-9cfa-469f-a922-9f99c154e32d",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=result",
+          "targets": [],
+          "value": "用户名或密码错误"
+        }
+      ]
+    },
+    {
+      "id": "ff040cf5-fe7d-48de-b624-638d032ce1ed",
+      "name": "TC04",
+      "commands": [
+        {
+          "id": "336275c1-5af7-478e-a282-7bb1aba71a9f",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6341a180-663e-4608-9250-2a97f799295a",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "123456"
+        },
+        {
+          "id": "238f3692-9f75-417d-b044-d502f2f0107f",
+          "comment": "",
+          "command": "click",
+          "target": "id=login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "80263880-9fb8-41b6-a047-aee0fd3b2ddc",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=result",
+          "targets": [],
+          "value": "5000"
+        },
+        {
+          "id": "bfb084af-34eb-4cc8-b1ab-754235e29646",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=result",
+          "targets": [],
+          "value": "用户名和密码不能为空"
+        }
+      ]
+    },
+    {
+      "id": "ad0330b4-67c0-4dd0-8d57-ebfcc2174da4",
+      "name": "TC05",
+      "commands": [
+        {
+          "id": "d87a0b89-224a-4f40-8fb5-f52fd7ce5b8a",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e81095e3-9575-4502-8953-77493fe1e860",
+          "comment": "",
+          "command": "type",
+          "target": "id=username",
+          "targets": [],
+          "value": "student"
+        },
+        {
+          "id": "3a622914-211d-4c5c-bf27-4006a1979219",
+          "comment": "",
+          "command": "click",
+          "target": "id=login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "19c4a4fc-b56b-4125-9faf-729287aa3cee",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=result",
+          "targets": [],
+          "value": "5000"
+        },
+        {
+          "id": "57b7ff11-b815-4eae-913d-c206db6b10f1",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=result",
+          "targets": [],
+          "value": "用户名和密码不能为空"
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "dfc06168-0cf9-45d8-99ac-05e7908b7b90",
+      "name": "LoginRegression",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "e7043f11-9fcf-4c50-bcf4-5f9712310828",
+        "a923bf29-04d2-4f99-8774-28cf67102fac",
+        "07a43f4a-ddea-42ea-921d-4287bd36fe3c",
+        "ff040cf5-fe7d-48de-b624-638d032ce1ed",
+        "ad0330b4-67c0-4dd0-8d57-ebfcc2174da4"
+      ]
+    }
+  ],
+  "urls": [
+    "http://127.0.0.1:8000"
+  ],
+  "plugins": []
+}
