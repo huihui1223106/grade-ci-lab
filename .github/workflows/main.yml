@@ -1,0 +1,40 @@
+name: grade-api CI
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run npm test
+        run: npm test
+
+      - name: Save revision
+        run: echo "$GITHUB_SHA" > revision.txt
+
+      - name: Archive newman report
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-report
+          path: reports/
+
+      - name: Archive grade-api package
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade-api-${{ github.sha }}
+          path: |
+            src/
+            package.json
+            revision.txt
